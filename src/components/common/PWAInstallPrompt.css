@@ -1,0 +1,363 @@
+/* PWA Install Prompt Styles */
+.pwa-install-prompt {
+  position: fixed;
+  bottom: var(--spacing-4);
+  left: var(--spacing-4);
+  right: var(--spacing-4);
+  z-index: var(--z-toast);
+  animation: slideUp 0.5s ease-out;
+}
+
+.install-prompt-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(15px);
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Dismiss Button */
+.dismiss-btn {
+  position: absolute;
+  top: var(--spacing-3);
+  right: var(--spacing-3);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  padding: var(--spacing-1);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-normal);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dismiss-btn:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+}
+
+/* Prompt Header */
+.prompt-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+}
+
+.app-icon {
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 8px rgba(255, 107, 53, 0.3));
+  flex-shrink: 0;
+}
+
+.prompt-text h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-2) 0;
+}
+
+.prompt-text p {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: var(--line-height-normal);
+}
+
+/* Android Prompt Features */
+.android-prompt .prompt-features {
+  margin-bottom: var(--spacing-6);
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.feature-icon {
+  font-size: var(--font-size-base);
+  width: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* iOS Prompt Instructions */
+.ios-prompt .ios-instructions {
+  margin-bottom: var(--spacing-6);
+  padding: var(--spacing-4);
+  background: var(--bg-glass);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+
+.instruction-step {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) 0;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+}
+
+.instruction-step:first-child {
+  padding-top: 0;
+}
+
+.instruction-step:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.instruction-step:not(:last-child) {
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.step-icon {
+  font-size: var(--font-size-lg);
+  width: 28px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Prompt Actions */
+.prompt-actions {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.android-prompt .prompt-actions {
+  justify-content: space-between;
+}
+
+.ios-prompt .prompt-actions {
+  justify-content: center;
+}
+
+.prompt-actions .btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-weight: var(--font-weight-semibold);
+  flex: 1;
+  justify-content: center;
+}
+
+.android-prompt .prompt-actions .btn-primary {
+  flex: 1.5;
+}
+
+.ios-prompt .prompt-actions .btn {
+  flex: none;
+  min-width: 120px;
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse animation for app icon */
+.app-icon {
+  animation: iconPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 769px) {
+  .pwa-install-prompt {
+    bottom: var(--spacing-6);
+    left: auto;
+    right: var(--spacing-6);
+    max-width: 380px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 480px) {
+  .pwa-install-prompt {
+    bottom: var(--spacing-3);
+    left: var(--spacing-3);
+    right: var(--spacing-3);
+  }
+
+  .install-prompt-content {
+    padding: var(--spacing-4);
+  }
+
+  .prompt-header {
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .app-icon {
+    font-size: 2.5rem;
+  }
+
+  .prompt-text h3 {
+    font-size: var(--font-size-lg);
+  }
+
+  .prompt-text p {
+    font-size: var(--font-size-sm);
+  }
+
+  .prompt-actions {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .android-prompt .prompt-actions {
+    flex-direction: row;
+  }
+
+  .ios-instructions {
+    padding: var(--spacing-3);
+  }
+
+  .instruction-step {
+    font-size: var(--font-size-sm);
+    gap: var(--spacing-2);
+  }
+
+  .step-icon {
+    width: 24px;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .install-prompt-content {
+    border-width: 2px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .ios-instructions {
+    border-width: 2px;
+  }
+
+  .instruction-step {
+    border-bottom-width: 2px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install-prompt {
+    animation: none;
+  }
+
+  .app-icon {
+    animation: none;
+  }
+}
+
+/* Dark Mode Adjustments */
+[data-theme="light"] .install-prompt-content {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+}
+
+[data-theme="light"] .ios-instructions {
+  background: var(--bg-glass);
+}
+
+/* Print Styles */
+@media print {
+  .pwa-install-prompt {
+    display: none !important;
+  }
+}
+
+/* Focus States for Accessibility */
+.dismiss-btn:focus,
+.prompt-actions .btn:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Hover Effects */
+.install-prompt-content:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Special styling for different platforms */
+.android-prompt .install-prompt-content {
+  border-left: 4px solid #34a853; /* Android green */
+}
+
+.ios-prompt .install-prompt-content {
+  border-left: 4px solid #007aff; /* iOS blue */
+}
+
+/* Enhanced visual feedback */
+.prompt-actions .btn-primary {
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  transition: all var(--transition-normal);
+}
+
+.prompt-actions .btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+  transform: translateY(-1px);
+}
+
+.prompt-actions .btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+/* Loading state for install button */
+.btn-primary.installing {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  position: relative;
+}
+
+.btn-primary.installing::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}

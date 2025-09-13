@@ -1,0 +1,128 @@
+{
+  "name": "r-anime",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Website streaming One Piece terbaik Indonesia - React TypeScript PWA",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 8000",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 8080",
+    "start": "vite preview --host 0.0.0.0 --port 8080",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --ext ts,tsx --fix",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json,md}\"",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "analyze": "npm run build && npx vite-bundle-analyzer dist",
+    "clean": "rm -rf dist node_modules/.vite",
+    "prepare": "husky install",
+    "deploy": "npm run build && npm run deploy:netlify",
+    "deploy:netlify": "netlify deploy --prod --dir dist",
+    "deploy:vercel": "vercel --prod",
+    "deploy:firebase": "firebase deploy",
+    "pwa:generate": "pwa-asset-generator public/logo.svg public/icons --background '#0a0a0a' --theme-color '#ff6b35' --type png --favicon --manifest public/manifest.json",
+    "lighthouse": "lhci autorun"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.8.0",
+    "react-intersection-observer": "^9.4.1",
+    "react-virtual": "^2.10.4",
+    "date-fns": "^2.29.3",
+    "lodash": "^4.17.21",
+    "framer-motion": "^10.0.0",
+    "workbox-window": "^6.5.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.27",
+    "@types/react-dom": "^18.0.10",
+    "@types/lodash": "^4.14.191",
+    "@types/node": "^18.14.2",
+    "@vitejs/plugin-react": "^3.1.0",
+    "@vitejs/plugin-pwa": "^0.14.4",
+    "@typescript-eslint/eslint-plugin": "^5.54.0",
+    "@typescript-eslint/parser": "^5.54.0",
+    "eslint": "^8.35.0",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.3.4",
+    "eslint-plugin-jsx-a11y": "^6.7.1",
+    "prettier": "^2.8.4",
+    "husky": "^8.0.3",
+    "lint-staged": "^13.1.2",
+    "typescript": "^4.9.4",
+    "vite": "^4.1.0",
+    "vite-plugin-eslint": "^1.8.1",
+    "vite-plugin-pwa": "^0.14.4",
+    "vitest": "^0.28.5",
+    "@vitest/ui": "^0.28.5",
+    "c8": "^7.13.0",
+    "jsdom": "^21.1.0",
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/jest-dom": "^5.16.5",
+    "@testing-library/user-event": "^14.4.3",
+    "web-vitals": "^3.1.1",
+    "@lhci/cli": "^0.11.1",
+    "vite-bundle-analyzer": "^0.7.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "pre-push": "npm run type-check && npm run test"
+    }
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "anime",
+    "streaming",
+    "one-piece",
+    "indonesia",
+    "react",
+    "typescript",
+    "pwa",
+    "vite",
+    "responsive",
+    "mobile-first"
+  ],
+  "author": {
+    "name": "R-Anime Developer",
+    "email": "developer@r-anime.com",
+    "url": "https://r-anime.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/r-anime.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/r-anime/issues"
+  },
+  "homepage": "https://r-anime.com",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/yourusername"
+  }
+}
